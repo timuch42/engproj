@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Healthy Lifestyle</title>
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --primary: #1b6b50;
+      --primary-light: #e6f2ed;
+      --accent: #e07a5f;
+      --text: #1e2923;
+      --muted: #5a6b62;
+      --border: #dce5df;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #134e3a 0%, #1f7a5c 100%);
+      color: #ffffff;
+      padding: 80px 24px 70px;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero .subtitle {
+      font-size: 1.25rem;
+      opacity: 0.92;
+      margin-bottom: 24px;
+    }
+
+    .poem-box {
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #a7f3d0;
+      padding: 18px 22px;
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .pillar {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Sections */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    section {
+      margin-top: 64px;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 1.05rem;
+    }
+
+    /* Split layout */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      padding: 32px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .split img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* Grid cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.025);
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul.clean-list li {
+      padding-left: 22px;
+      position: relative;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: absolute;
+      left: 4px;
+      top: -2px;
+    }
+
+    .highlight-banner {
+      background: var(--primary-light);
+      border: 1px solid #c3dfd3;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-top: 20px;
+      color: #134e3a;
+      font-weight: 600;
+    }
+
+    /* Comparison cards */
+    .vs-good {
+      border-top: 5px solid #1b6b50;
+    }
+
+    .vs-bad {
+      border-top: 5px solid #d9534f;
+    }
+
+    .vs-bad h3 {
+      color: #b53834;
+    }
+
+    /* Phrasal verbs grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .vocab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .vocab-card strong {
+      display: block;
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .vocab-card span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #14241d;
+      color: #cbd5d0;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .footer-links a {
+      color: #a7f3d0;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .copyright {
+      font-size: 0.9rem;
+      color: #8fa399;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner, .split, .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .vocab-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="logo">Healthy Lifestyle</a>
+      <nav>
+        <a href="#nutrition">Food Pyramid</a>
+        <a href="#junk-food">Smart vs Junk Food</a>
+        <a href="#fitness">Feel Fit</a>
+        <a href="#addictions">No Addictions</a>
+        <a href="#prevention">Stay Healthy</a>
+        <a href="#sleep">Sleep Tight</a>
+        <a href="#longevity">Longevity</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <span class="badge">The Greatest Wealth Is Health</span>
+        <h1>A Healthy Lifestyle</h1>
+        <p class="subtitle">Small gradual changes every day lead to a lower risk of diseases and a long, active, and happy life.</p>
+        <div class="poem-box">
+          “The best six doctors anywhere, and no one can deny it,<br />
+          Are sunshine, water, rest, and air, exercise and diet.”
+        </div>
+        <div class="pillars">
+          <div class="pillar">1. Healthy Eating Habits</div>
+          <div class="pillar">2. Physical Fitness</div>
+          <div class="pillar">3. Good Sleep</div>
+          <div class="pillar">4. No to Addictions</div>
+        </div>
+      </div>
+      <img
+        class="hero-img"
+        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+        alt="Active healthy lifestyle"
+      />
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Section 1: Food Guide Pyramid -->
+    <section id="nutrition">
+      <div class="section-header">
+        <span class="section-tag">Balanced Diet</span>
+        <h2>You Are What You Eat</h2>
+        <p class="section-desc">Your body needs more than 40 different nutrients for good health. No single food supplies them all, so daily meals should follow the Food Guide Pyramid.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Grains</h3>
+          <p><strong>Wholegrain bread, cereals, rice, pasta.</strong><br />Supply B-vitamins that turn food into the energy our bodies need to work, play, and grow.</p>
+        </div>
+        <div class="card">
+          <h3>Vegetables</h3>
+          <p><strong>Carrots, greens, tomatoes, peppers.</strong><br />Provide Vitamin A, which supports healthy skin and sharp eyesight. Eat at least 100–150g daily.</p>
+        </div>
+        <div class="card">
+          <h3>Fruits</h3>
+          <p><strong>Apples, berries, citrus fruits (fresh, frozen, or dried).</strong><br />Give us Vitamin C, helping the body heal injuries and grow new cells.</p>
+        </div>
+        <div class="card">
+          <h3>Oils & Healthy Fats</h3>
+          <p><strong>Olive oil, fish, nuts, seeds.</strong><br />Supply essential fatty acids. Limit saturated fats like butter, margarine, and lard.</p>
+        </div>
+        <div class="card">
+          <h3>Milk & Dairy</h3>
+          <p><strong>Low-fat milk, yogurt, cheese.</strong><br />Provide calcium to build strong bones and healthy teeth.</p>
+        </div>
+        <div class="card">
+          <h3>Meat, Fish & Beans</h3>
+          <p><strong>Poultry, fish, eggs, beans, nuts.</strong><br />Rich in protein for strong muscles and iron, which carries oxygen and prevents infections.</p>
+        </div>
+      </div>
+
+      <div class="highlight-banner">
+        Hydration Rule: Drink at least three 250-gram glasses of fresh water every day to re-energise and prevent headaches.
+      </div>
+    </section>
+
+    <!-- Section 2: Smart Food vs Junk Food -->
+    <section id="junk-food">
+      <div class="section-header">
+        <span class="section-tag">Eating Habits</span>
+        <h2>Smart Food vs. Junk Food</h2>
+        <p class="section-desc">Home-cooked meals nourish your body, whereas fast food acts as a delicious silent killer.</p>
+      </div>
+
+      <div class="split">
+        <img
+          src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80"
+          alt="Fresh nutritious salad bowl"
+        />
+        <div class="grid-2" style="gap: 16px;">
+          <div class="card vs-good">
+            <h3>Smart Home-Made Food</h3>
+            <ul class="clean-list">
+              <li>Rich in natural vitamins, fibre, and lean proteins.</li>
+              <li>Baked or grilled instead of deep-fried.</li>
+              <li>Supports steady energy and appetite control.</li>
+            </ul>
+          </div>
+          <div class="card vs-bad">
+            <h3>Junk & Fast Food</h3>
+            <ul class="clean-list">
+              <li>Packed with artificial additives, flavourings, and preservatives.</li>
+              <li>High in calories, fat, sugar, and cholesterol.</li>
+              <li>Causes weight gain, obesity, and heart diseases.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Feel Fit -->
+    <section id="fitness">
+      <div class="section-header">
+        <span class="section-tag">Physical Activity</span>
+        <h2>Feel Fit & Stay Active</h2>
+        <p class="section-desc">Regular movement (20–30 minutes, 3–4 times a week) prevents chronic diseases, boosts mood, and keeps your body strong.</p>
+      </div>
+
+      <div class="split">
+        <div>
+          <ul class="clean-list">
+            <li><strong>Stretch daily:</strong> Warm up your muscles in the morning to stay flexible.</li>
+            <li><strong>Run and jog:</strong> Even 10 minutes of jogging twice a week keeps you in shape.</li>
+            <li><strong>Challenge yourself:</strong> If your maximum is 10 push-ups, aim for 12 next time.</li>
+            <li><strong>Build active habits:</strong> Take the stairs instead of the lift, walk or cycle to school, and enjoy swimming or team sports.</li>
+            <li><strong>Positive emotions:</strong> Laughing, smiling, and doing hobbies you love relieve stress and prolong life.</li>
+          </ul>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=900&q=80"
+          alt="Person jogging outdoors"
+        />
+      </div>
+    </section>
+
+    <!-- Section 4: Say No to Addictions -->
+    <section id="addictions">
+      <div class="section-header">
+        <span class="section-tag">Health Protection</span>
+        <h2>Say No to Addictions</h2>
+        <p class="section-desc">Cigarettes, alcohol, and drugs harm both physical and mental health—and affect the people around you.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>The Dangers of Smoking</h3>
+          <ul class="clean-list">
+            <li>Cigarette smoke contains over <strong>4,000 chemicals</strong>, including nicotine (insecticide), arsenic (rat poison), acetone, and 46 carcinogens.</li>
+            <li>Linked to more than 40 diseases, including fatal lung cancer, bronchitis, and heart disease.</li>
+            <li>Destroys Vitamin C, lowers blood oxygen, weakens the immune system, and shortens life by around 14 years.</li>
+            <li>Passive smoking harms non-smokers and young children in the same room.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>How to Keep Yourself Safe</h3>
+          <ul class="clean-list">
+            <li>Ask smokers not to smoke near you.</li>
+            <li>Avoid being around people who abuse alcohol or drugs.</li>
+            <li>Never try any harmful substance just to look "cool".</li>
+            <li>Talk to trusted adults or a helpline if you or a friend face addiction warning signs.</li>
+            <li>The sooner you quit bad habits, the faster your body recovers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Stay Healthy & Avoid Infections -->
+    <section id="prevention">
+      <div class="section-header">
+        <span class="section-tag">Hygiene & Care</span>
+        <h2>Stay Healthy & Avoid Infections</h2>
+        <p class="section-desc">Knowing common symptoms and following simple hygiene habits protects you from seasonal flu and viral infections.</p>
+      </div>
+
+      <div class="split">
+        <img
+          src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80"
+          alt="Washing hands for hygiene"
+        />
+        <div>
+          <h3 style="color: var(--primary); margin-bottom: 12px;">7 Daily Prevention Rules</h3>
+          <ul class="clean-list">
+            <li>Wash your hands with soap and water for at least <strong>20 seconds</strong>.</li>
+            <li>Use hand sanitiser when soap and water are unavailable.</li>
+            <li>Avoid touching your eyes, nose, and mouth.</li>
+            <li>Wear a mask properly covering both nose and mouth when needed.</li>
+            <li>Cover coughs and sneezes with a tissue, bin it immediately, and wash hands.</li>
+            <li>Keep a safe distance and avoid contact with people who feel unwell.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Sleep Tight -->
+    <section id="sleep">
+      <div class="section-header">
+        <span class="section-tag">Rest & Recovery</span>
+        <h2>Sleep Tight: Food for the Brain</h2>
+        <p class="section-desc">Teenagers need <strong>8.5 to 9.25 hours</strong> of sleep each night to concentrate, manage stress, and stay healthy.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Consequences of Lack of Sleep</h3>
+          <ul class="clean-list">
+            <li>Limits your ability to learn, listen, concentrate, and solve problems.</li>
+            <li>Leads to irritability, bad mood, and skin problems.</li>
+            <li>Increases cravings for sweets and fried foods, causing weight gain.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Healthy Sleep Habits</h3>
+          <ul class="clean-list">
+            <li>Keep your bedroom cool, quiet, and dark; let in bright light in the morning.</li>
+            <li>Avoid caffeine (coffee, tea, cola, chocolate) late in the day.</li>
+            <li>Turn off TV, computers, and phones <strong>1 hour before bedtime</strong>.</li>
+            <li>Stick to a consistent sleep and wake schedule, even on weekends.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 32px; color: var(--text);">Key Vocabulary: Phrasal Verbs with GET</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <strong>get up</strong>
+          <span>rise from bed in the morning</span>
+        </div>
+        <div class="vocab-card">
+          <strong>get along</strong>
+          <span>have a good relationship with someone</span>
+        </div>
+        <div class="vocab-card">
+          <strong>get together</strong>
+          <span>meet with friends or family</span>
+        </div>
+        <div class="vocab-card">
+          <strong>get through</strong>
+          <span>finish something or overcome difficulties</span>
+        </div>
+        <div class="vocab-card">
+          <strong>get back</strong>
+          <span>return home or get back on track</span>
+        </div>
+        <div class="vocab-card">
+          <strong>get across</strong>
+          <span>communicate a message clearly</span>
+        </div>
+        <div class="vocab-card">
+          <strong>get to</strong>
+          <span>arrive at or progress toward a goal</span>
+        </div>
+        <div class="vocab-card">
+          <strong>get in</strong>
+          <span>arrive at a place or enter</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Secrets of Longevity -->
+    <section id="longevity">
+      <div class="section-header">
+        <span class="section-tag">Active Longevity</span>
+        <h2>5 Steps to a Long & Happy Life</h2>
+        <p class="section-desc">Time-tested advice from long-living people and medical specialists.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Give Up Bad Habits</h3>
+          <p>Avoid smoking, alcohol, and drugs completely to protect your heart, lungs, and mind.</p>
+        </div>
+        <div class="card">
+          <h3>2. Move for Fun</h3>
+          <p>Stay physically active through walking, dancing, gardening, swimming, or outdoor labour.</p>
+        </div>
+        <div class="card">
+          <h3>3. Keep a Healthy Diet</h3>
+          <p>Choose natural fruits, vegetables, whole grains, and lean proteins while limiting sugar.</p>
+        </div>
+        <div class="card">
+          <h3>4. Maintain Healthy Weight</h3>
+          <p>Combine balanced nutrition with daily movement to lower the risk of chronic illness.</p>
+        </div>
+        <div class="card">
+          <h3>5. Lifelong Learning & Check-Ups</h3>
+          <p>Stay curious with hobbies, keep a positive outlook, and visit a doctor for an annual check-up.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#top">Top</a>
+      <a href="#nutrition">Food Pyramid</a>
+      <a href="#junk-food">Smart vs Junk Food</a>
+      <a href="#fitness">Feel Fit</a>
+      <a href="#addictions">No Addictions</a>
+      <a href="#prevention">Stay Healthy</a>
+      <a href="#sleep">Sleep Tight</a>
+      <a href="#longevity">Longevity</a>
+    </div>
+    <p class="copyright">&copy; 2026 Timofey Burkivski. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
